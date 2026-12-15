@@ -43,16 +43,18 @@ When published, open the Pages URL in Chrome on Android and use **⋮ → Instal
 This is an early MVP, not a finished streaming or commercial reading service.
 
 - No user accounts, server database, or cloud sync.
-- Online Catalog searches public metadata from Jikan (anime), MangaDex (manga), and Open Library (books). Availability, fields, and rate limits depend on those independent services.
+- Mihon-inspired Extensions page with JSON extension-repository indexes, install/uninstall controls, and locally saved source choices. The official repository is `extensions/index.json`.
+- Online Catalog searches through installed built-in providers: Jikan (anime), MangaDex (manga), and Open Library (books). Availability, fields, and rate limits depend on those independent services.
 - Catalog results are metadata and outbound detail links; OtakuVerse does not host episodes, chapters, or book files.
 - MangaDex search currently does not fetch cover-art relationships; book cover availability depends on Open Library.
+- The extension system currently supports declarative metadata connectors using an allow-listed provider runtime. It does not load or execute arbitrary remote JavaScript; third-party repositories must use supported provider types (`jikan`, `mangadex`, `openlibrary`).
 - No EPUB/CBZ/CBR reader yet; the current reader handles local images and TXT files.
 - Open Library is a general book catalog, not a dedicated web-novel database; web-novel coverage is incomplete.
 - No social feed, comments, ratings, or moderation.
 - No payment, subscription, or advertising system.
 - The sample library is starter/demo data on a fresh browser; users can replace it by managing their own entries.
 
-## Copyright and responsible use
+## Extension repositories\n\nOpen **Extensions** in the app to browse the official repository or add another HTTPS URL pointing to a compatible `index.json`. A repository index contains an `extensions` array with unique IDs, names, versions, categories (`anime`, `manga`, `novel`), and a supported provider. Installing a source enables its matching Online Catalog search. Source choices and repository URLs are stored locally in that browser.\n\nThis is a safe first step toward a Mihon-like extension ecosystem, not full Mihon compatibility. Arbitrary extension code, scraping scripts, APKs, and unrestricted site adapters are deliberately not executed by the web app. New providers require reviewed app code and must respect the source site's terms, access controls, copyright, and applicable law.\n\n## Copyright and responsible use
 
 OtakuVerse is intended for personal cataloging and opening files you own or are authorized to use. It does not provide copyrighted chapters or episodes. Do not upload, link to, or redistribute scans, translations, books, episodes, or other copyrighted material without permission. Check the terms and licenses of any metadata, cover-art, or content provider before integrating it.
 
