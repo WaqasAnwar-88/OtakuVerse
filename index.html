@@ -43,13 +43,15 @@ function catalogCard(item){const cover=item.image?'<img src="'+esc(item.image)+'
 async function loadFeaturedTitles(){
 const box=$("#featuredGrid"),status=$("#featuredStatus");if(!box)return;
 try{
-const responses=await Promise.all([
+const responses=await Promise.allSettled([
 fetch("https://api.jikan.moe/v4/top/anime?limit=12"),
 fetch("https://api.mangadex.org/manga?limit=12&order[followedCount]=desc&includes[]=cover_art&contentRating[]=safe&contentRating[]=suggestive")
-]);
+]); 
 const items=[];
-if(responses[0].ok){const j=await responses[0].json();(j.data||[]).forEach(x=>items.push({title:x.title,subtitle:[x.type,x.year||x.aired?.prop?.from?.year].filter(Boolean).join(" · ")||"Top anime",description:x.synopsis||"Popular anime from the public catalog.",image:x.images?.jpg?.large_image_url||x.images?.jpg?.image_url,url:x.url,kind:"Anime"}))}
-if(responses[1].ok){const j=await responses[1].json();(j.data||[]).forEach(x=>{const z=x.attributes||{},cover=x.relationships?.find(y=>y.type==="cover_art")?.attributes?.fileName;items.push({title:Object.values(z.title||{})[0]||"Untitled",subtitle:[z.status,z.year].filter(Boolean).join(" · ")||"Popular manga",description:Object.values(z.description||{})[0]||"Popular manga entry from MangaDex.",image:cover?"https://uploads.mangadex.org/covers/"+x.id+"/"+cover+".256.jpg":null,url:"https://mangadex.org/title/"+x.id,kind:"Manga"})})}
+const animeResponse=responses[0].status==="fulfilled"?responses[0].value:null;
+const mangaResponse=responses[1].status==="fulfilled"?responses[1].value:null;
+if(animeResponse&&animeResponse.ok){const j=await animeResponse.json();(j.data||[]).forEach(x=>items.push({title:x.title,subtitle:[x.type,x.year||x.aired?.prop?.from?.year].filter(Boolean).join(" · ")||"Top anime",description:x.synopsis||"Popular anime from the public catalog.",image:x.images?.jpg?.large_image_url||x.images?.jpg?.image_url,url:x.url,kind:"Anime"}))}
+if(mangaResponse&&mangaResponse.ok){const j=await mangaResponse.json();(j.data||[]).forEach(x=>{const z=x.attributes||{},cover=x.relationships?.find(y=>y.type==="cover_art")?.attributes?.fileName;items.push({title:Object.values(z.title||{})[0]||"Untitled",subtitle:[z.status,z.year].filter(Boolean).join(" · ")||"Popular manga",description:Object.values(z.description||{})[0]||"Popular manga entry from MangaDex.",image:cover?"https://uploads.mangadex.org/covers/"+x.id+"/"+cover+".256.jpg":null,url:"https://mangadex.org/title/"+x.id,kind:"Manga"})})}
 box.innerHTML=items.map(catalogCard).join("");
 status.textContent=items.length?"Showing "+items.length+" featured anime and manga titles with cover art. Select + Add to save a title.":"Featured catalogs did not respond. Use Online Catalog to search instead.";
 }catch(error){status.textContent="Could not load featured cover art right now. Try Online Catalog."}
@@ -178,7 +180,7 @@ function validateBackup(payload){
     total:Number(x.total??0),
     glyph:typeof x.glyph==="string"?x.glyph:"✦",
     favorite:Boolean(x.favorite),
-    url:typeof x.url==="string"?x.url:""
+    url:typeof x.url==="string"&&x.url.startsWith("https://")?x.url:"",image:typeof x.image==="string"&&x.image.startsWith("https://")?x.image:""
   }));
 }
 async function importBackupFile(file){
