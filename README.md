@@ -1,43 +1,62 @@
 # OtakuVerse
 
-Your anime, manga, manhwa, manhua and novel universe.
+**Your anime, manga, manhwa, manhua, and novel universe.**
 
-OtakuVerse is an open-source, local-first Progressive Web App starter for discovering titles, tracking progress, and reading personal files.
+OtakuVerse is an open-source, local-first Progressive Web App (PWA) for keeping a personal entertainment library in one place. It is a lightweight starter project designed to run as a static website.
 
-## Features in this first milestone
-- Responsive dark interface
-- Anime, manga, manhwa, manhua, light novel and web novel categories
-- Add titles, status, chapter/episode progress and official links
-- Search and filter your collection
-- Basic reading view for local image pages and TXT files
-- Personal statistics
-- PWA manifest and offline app-shell caching
+## What works now
 
-## Run and publish
-This is a static website. It can be hosted free on GitHub Pages.
+- Track anime, manga, manhwa, manhua, light novels, and web novels.
+- Add titles and record status, episode/chapter progress, totals, and an optional link.
+- Search titles and filter by format or status.
+- View a personal progress summary.
+- Open locally selected image pages or TXT files in the basic reader.
+- Keep the collection in the current browser using `localStorage`.
+- Install the app as a PWA where the browser supports installation.
+- Use the app shell offline after it has been loaded and cached.
 
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch `main` and folder `/(root)`, then Save.
-4. Wait for the published URL to appear.
+## Protect your library
 
-The app can then be installed on Android from Chrome using **⋮ → Install app** or **Add to Home screen**.
+Your collection is stored in the browser on the device you use. It is **not** automatically synchronized to another browser, computer, or phone. Clearing browser/site data can remove it.
 
-## Important limitations
-This is an MVP, not a finished commercial platform. Accounts, cloud sync, EPUB, community features, metadata integrations, advertising, donations and payments are not implemented yet. The current library is stored in browser localStorage on the current device; clearing browser data can erase it. Reader files are opened locally and are not uploaded.
+Use **My Library → Export backup** regularly to save a JSON backup somewhere safe. Use **Import backup** to restore a previously exported OtakuVerse backup. Import replaces the current browser collection, so export your current data first if you may need it.
 
-## Copyright and data sources
-The app is designed to track titles and open user-owned/authorized reading files. Do not upload or redistribute copyrighted episodes, scans, chapters, translations or books without permission. Only integrate metadata, cover art and provider links when the source terms permit the intended use.
+## Run locally
 
-## Roadmap
-1. Library export/import backup
-2. EPUB reader
-3. Optional accounts and cloud sync
-4. Metadata integrations with commercially compatible terms
-5. Ratings, reviews and moderation
-6. Donations and affiliate links with clear disclosure
-7. Optional premium convenience features
-8. Native Android packaging
+No build tools or package installation are required.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. For full PWA/service-worker behavior, serve the folder from localhost or publish it over HTTPS.
+
+## Publish free with GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/(root)`.
+4. Save and wait for GitHub Pages to publish the site.
+
+When published, open the Pages URL in Chrome on Android and use **⋮ → Install app** or **Add to Home screen**, when offered.
+
+## Current limitations
+
+This is an early MVP, not a finished streaming or commercial reading service.
+
+- No user accounts, server database, or cloud sync.
+- No automatic metadata, cover-art, or provider integrations.
+- No EPUB/CBZ/CBR reader yet; the current reader handles local images and TXT files.
+- No social feed, comments, ratings, or moderation.
+- No payment, subscription, or advertising system.
+- The sample library is starter/demo data on a fresh browser; users can replace it by managing their own entries.
+
+## Copyright and responsible use
+
+OtakuVerse is intended for personal cataloging and opening files you own or are authorized to use. It does not provide copyrighted chapters or episodes. Do not upload, link to, or redistribute scans, translations, books, episodes, or other copyrighted material without permission. Check the terms and licenses of any metadata, cover-art, or content provider before integrating it.
+
+## Contributing
+
+Suggestions, bug reports, and pull requests are welcome. Please describe the problem, steps to reproduce it, and the browser/device involved. Keep changes focused and test the app on desktop and mobile before submitting.
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
