@@ -1,0 +1,40 @@
+{
+  "name": "OtakuVerse Official Extensions",
+  "version": 1,
+  "description": "Community catalog connectors for public metadata and authorized content sources.",
+  "extensions": [
+    {
+      "id": "jikan-anime",
+      "name": "Jikan Anime Catalog",
+      "version": "1.0.0",
+      "lang": "en",
+      "type": "anime",
+      "provider": "jikan",
+      "description": "Search anime metadata using the public Jikan API.",
+      "website": "https://jikan.moe/",
+      "license": "MIT"
+    },
+    {
+      "id": "mangadex-catalog",
+      "name": "MangaDex Catalog",
+      "version": "1.0.0",
+      "lang": "multi",
+      "type": "manga",
+      "provider": "mangadex",
+      "description": "Discover manga metadata and official MangaDex title pages. Content access follows MangaDex availability and rules.",
+      "website": "https://mangadex.org/",
+      "license": "MIT"
+    },
+    {
+      "id": "open-library-books",
+      "name": "Open Library Books",
+      "version": "1.0.0",
+      "lang": "multi",
+      "type": "novel",
+      "provider": "openlibrary",
+      "description": "Search book metadata through Open Library; coverage of light novels and web novels varies.",
+      "website": "https://openlibrary.org/",
+      "license": "MIT"
+    }
+  ]
+}
