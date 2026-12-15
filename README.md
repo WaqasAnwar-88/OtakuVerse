@@ -43,8 +43,11 @@ When published, open the Pages URL in Chrome on Android and use **⋮ → Instal
 This is an early MVP, not a finished streaming or commercial reading service.
 
 - No user accounts, server database, or cloud sync.
-- No automatic metadata, cover-art, or provider integrations.
+- Online Catalog searches public metadata from Jikan (anime), MangaDex (manga), and Open Library (books). Availability, fields, and rate limits depend on those independent services.
+- Catalog results are metadata and outbound detail links; OtakuVerse does not host episodes, chapters, or book files.
+- MangaDex search currently does not fetch cover-art relationships; book cover availability depends on Open Library.
 - No EPUB/CBZ/CBR reader yet; the current reader handles local images and TXT files.
+- Open Library is a general book catalog, not a dedicated web-novel database; web-novel coverage is incomplete.
 - No social feed, comments, ratings, or moderation.
 - No payment, subscription, or advertising system.
 - The sample library is starter/demo data on a fresh browser; users can replace it by managing their own entries.
