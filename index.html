@@ -44,7 +44,7 @@ function renderExtensions(){
   $("#extensionGrid").innerHTML=availableExtensions.map(x=>'<article class="extension-card"><div class="row"><span class="meta">'+esc(x.type||"source").toUpperCase()+' · '+esc(x.lang||"multi")+'</span><span class="meta">v'+esc(x.version||"1.0.0")+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.description||"No description provided.")+'</p><div class="row"><a href="'+esc(x.website||"#")+'" target="_blank" rel="noopener" style="color:#c7adff">Website ↗</a><button class="primary" data-extension-toggle="'+esc(x.id)+'">'+(installedExtensions.includes(x.id)?"Uninstall":"Install")+'</button></div></article>').join("");
   $("#repoList").innerHTML=extensionRepos.map((u,i)=>'<div style="padding:8px 0;overflow-wrap:anywhere">'+esc(u)+(i===0?' <span style="color:#b59aff">· official</span>':'')+'</div>').join("");
 }
-async async function loadExtensionRepos(){
+async function loadExtensionRepos(){
   $("#extensionStatus").textContent="Fetching extension repository indexes…";
   const all=[];const errors=[];
   for(const url of extensionRepos){
